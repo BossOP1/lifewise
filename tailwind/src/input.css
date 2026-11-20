@@ -58,3 +58,4 @@
 @import "./components/service-hero-light.css" layer(components);
 @import "./components/header-overlay.css" layer(components);
 @import "./components/type-scale.css" layer(components);
+@import "./components/get-started.css" layer(components);

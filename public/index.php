@@ -27,6 +27,12 @@ if ($path !== '/' && $path !== $requestPath) {
     exit;
 }
 
+// Paid-traffic landing page: a standalone document with its own head, header and footer.
+if ($path === '/get-started/') {
+    require APP_ROOT . '/pages/get-started.php';
+    exit;
+}
+
 $page = $content[$path] ?? null;
 $provider = find_by($providers, 'path', $path);
 $serviceItem = find_by($services, 'path', $path);

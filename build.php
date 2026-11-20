@@ -79,7 +79,7 @@ function render(string $route): string
 // Collect routes from the same data the PHP site routes on.
 $content = json_decode((string) file_get_contents("$root/app/data/content.json"), true, 512, JSON_THROW_ON_ERROR);
 $navigation = json_decode((string) file_get_contents("$root/app/data/navigation-pages.json"), true, 512, JSON_THROW_ON_ERROR);
-$routes = array_values(array_unique(['/', '/reflections/', ...array_keys($navigation), ...array_keys($content)]));
+$routes = array_values(array_unique(['/', '/reflections/', '/get-started/', ...array_keys($navigation), ...array_keys($content)]));
 
 remove_tree($dist);
 mkdir($dist, 0755, true);
