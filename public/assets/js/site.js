@@ -2,6 +2,38 @@
 (() => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  /* ── Cookie consent ──
+   * Stores the visitor's choice for a year. Optional scripts (analytics) must wait for consent:
+   *   if (window.lifewiseConsent.analytics()) loadAnalytics();
+   *   document.addEventListener('lifewise:consent', (e) => { if (e.detail.analytics) loadAnalytics(); });
+   */
+  const consentKey = 'lifewise-cookie-consent';
+  const consentMaxAge = 365 * 24 * 60 * 60 * 1000;
+  const readConsent = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(consentKey) || 'null');
+      if (saved && (saved.choice === 'accepted' || saved.choice === 'declined') && Date.now() - saved.at < consentMaxAge) return saved.choice;
+    } catch { /* Storage may be unavailable or the value malformed. */ }
+    return null;
+  };
+  window.lifewiseConsent = { choice: readConsent, analytics: () => readConsent() === 'accepted' };
+  const cookieBanner = document.querySelector('[data-cookie-banner]');
+  if (cookieBanner) {
+    const showBanner = () => { cookieBanner.hidden = false; document.body.classList.add('has-cookie-banner'); };
+    const hideBanner = () => { cookieBanner.hidden = true; document.body.classList.remove('has-cookie-banner'); };
+    cookieBanner.querySelectorAll('[data-cookie-choice]').forEach((button) => button.addEventListener('click', () => {
+      const choice = button.dataset.cookieChoice;
+      try { localStorage.setItem(consentKey, JSON.stringify({ choice, at: Date.now() })); } catch { /* Choice applies for this page view only. */ }
+      hideBanner();
+      document.dispatchEvent(new CustomEvent('lifewise:consent', { detail: { choice, analytics: choice === 'accepted' } }));
+    }));
+    document.querySelectorAll('[data-cookie-settings]').forEach((link) => link.addEventListener('click', () => {
+      showBanner();
+      cookieBanner.querySelector('[data-cookie-choice="accepted"]')?.focus();
+    }));
+    if (!readConsent()) showBanner();
+  }
+
   /* ── Reading progress, sticky header state, concierge dock ── */
   const progressBar = document.querySelector('.reading-progress-bar');
   const header = document.querySelector('[data-site-header]');
@@ -135,7 +167,7 @@
     const results = journal.querySelector('[data-journal-results]');
     const empty = journal.querySelector('[data-journal-empty]');
     const more = journal.querySelector('[data-journal-more]');
-    const all = 'All reflections';
+    const all = 'All Insights';
     let category = all;
     let shown = pageSize;
 
@@ -153,7 +185,7 @@
         button.classList.toggle('active', active);
         button.setAttribute('aria-pressed', String(active));
       });
-      const noun = matches.length === 1 ? 'reflection' : 'reflections';
+      const noun = matches.length === 1 ? 'insight' : 'insights';
       results.textContent = `${matches.length} ${noun}${search ? ` matching “${search}”` : ' to explore'}`;
       empty.classList.toggle('hidden', matches.length > 0);
       more.classList.toggle('hidden', shown >= matches.length);

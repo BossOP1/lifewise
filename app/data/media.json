@@ -160,5 +160,33 @@
     "alt": "A group of friends in conversation",
     "cdn": "https://images.unsplash.com/photo-1540634759006-203f597e1a34",
     "src": "/images/unsplash/approach-conversation-people.jpg"
+  },
+  "consultation-adults": {
+    "source": "https://unsplash.com/photos/two-people-talking-at-a-table-by-large-windows-BWKb7aPdR14",
+    "cdn": "https://images.unsplash.com/photo-1764173038859-11b5bcf26d0f",
+    "alt": "Two adults talking together at a table by large windows",
+    "src": "/images/unsplash/consultation-adults.jpg"
+  },
+  "home-bluebonnets": {
+    "source": "https://unsplash.com/photos/blue-petaled-flowers-under-white-clouds-photo-YPLx5eOy49M",
+    "cdn": "https://images.unsplash.com/photo-1459111461138-7dc2df20e792",
+    "alt": "A field of Texas bluebonnets under a blue sky",
+    "src": "/images/hero-bluebonnets.jpg"
+  },
+  "home-card-individual": {
+    "src": "/images/home-cards/individual-counseling.jpg",
+    "alt": "A person with hands clasped together during a counseling conversation"
+  },
+  "home-card-affirming": {
+    "src": "/images/home-cards/affirming-care.jpg",
+    "alt": "A client seated across from a counselor holding a clipboard"
+  },
+  "home-card-trauma": {
+    "src": "/images/home-cards/trauma-ptsd.jpg",
+    "alt": "A counselor speaking with a client in a bright, comfortable office"
+  },
+  "home-card-relationships": {
+    "src": "/images/home-cards/relationships.jpg",
+    "alt": "A counselor taking notes while a woman shares on a sofa"
   }
 }

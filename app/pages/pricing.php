@@ -1,28 +1,28 @@
 <?php /** @var array $rates @var array $insurers */ ?>
 <?php partial('hero', [
     'eyebrow' => 'INSURANCE & PRICING', 'title' => 'Clear from', 'accent' => 'the beginning.',
-    'description' => 'Fees vary by provider level. Insurance participation varies by clinician and plan. Let’s make the financial side of care easier to understand.',
-    'compact' => true, 'actions' => button('Talk through your options'),
+    'description' => 'Counseling fees vary by provider, and insurance participation depends on your clinician and specific plan. Here’s what you need to know about costs and coverage before getting started.',
+    'compact' => true, 'actions' => button(CONSULT_LABEL),
 ]); ?>
 <section class="page-section page-section--sage" id="insurance">
-  <div class="page-section-heading"><div><p class="eyebrow">INSURANCE PARTICIPATION</p><h2>Understand<br /><em>your coverage.</em></h2></div><p>Verify network status, eligibility, copays, deductibles, and coinsurance with your insurance company before beginning services.</p></div>
+  <div class="page-section-heading"><div><p class="eyebrow">INSURANCE PARTICIPATION</p><h2>Understand<br /><em>your coverage.</em></h2></div><p>Individual counselors accept varying insurance plans. Before scheduling, we recommend confirming your provider’s network status, eligibility, copays, deductibles, and other potential out of pocket costs directly with your insurance company.</p></div>
   <div class="page-two-grid">
     <article class="insurance-page-card">
       <h3>Licensed Professional Counselor</h3>
-      <ul class="insurer-list"><?php foreach ($insurers as $insurer): ?><li><?= e($insurer) ?></li><?php endforeach; ?></ul>
-      <a class="page-text-link" href="/stacy/">Meet your provider ↗</a>
+      <ul class="insurer-tiles"><?php foreach ($insurers as $insurer): ?><li><?= e($insurer) ?></li><?php endforeach; ?></ul>
+      <a class="page-text-link" href="/careteam/#lpc">View Available Providers ↗</a>
     </article>
     <article class="insurance-page-card">
       <h3>LPC Associate</h3>
-      <ul class="insurer-list"><li>Aetna</li><li>Blue Cross Blue Shield of Texas</li><li>Cigna</li></ul>
-      <p>A listed company does not guarantee that every provider is in network with every plan. Coverage depends on your individual provider and plan.</p>
-      <a class="page-text-link" href="/martha-sharpe/">Meet your provider ↗</a>
-      <div class="estimate-note"><p class="eyebrow">PLANNING AHEAD</p><h4>Good Faith Estimates</h4><p>Uninsured or choosing to self-pay? You may request an estimate of expected charges before scheduling services.</p><a href="/good-faith-estimate/">Read about your estimate ↗</a></div>
+      <ul class="insurer-tiles"><li>Aetna</li><li>Blue Cross Blue Shield of Texas</li><li>Cigna</li></ul>
+      <p>Insurance participation does not guarantee coverage. Benefits and financial responsibility depend on your specific plan, provider, and eligibility.</p>
+      <a class="page-text-link" href="/careteam/#associate">View Available Providers ↗</a>
+      <div class="estimate-note"><p class="eyebrow">PLANNING AHEAD</p><h4>Good Faith Estimates</h4><p>If you’re uninsured or choosing to pay privately, you have the right to receive a Good Faith Estimate of your expected counseling costs.</p><p>Estimates are provided as required by law and are also available upon request before scheduling.</p><a href="/good-faith-estimate/">Learn About Good Faith Estimates ↗</a></div>
     </article>
   </div>
 </section>
 <section class="page-section">
-  <div class="page-section-heading"><div><p class="eyebrow">STANDARD PRIVATE PAY</p><h2>A path to care<br /><em>that fits your needs.</em></h2></div><p>Choose the provider level that fits your needs. Fees below are per counseling session.</p></div>
+  <div class="page-section-heading"><div><p class="eyebrow">STANDARD PRIVATE PAY</p><h2>Counseling Options<br /><em>and Fees</em></h2></div><div><p>Our counselors bring different levels of education, training, and clinical experience. All provide professional counseling services appropriate to their qualifications, with supervision provided where required.</p><p>Fees are listed per session.</p></div></div>
   <div class="pricing-grid">
 <?php foreach ($rates as $rate): ?>
     <article class="pricing-page-card">
@@ -31,12 +31,18 @@
       <p><?= e($rate['subtitle']) ?></p>
       <div class="rate-row"><span>Individual counseling</span><strong>$<?= $rate['individual'] ?><small> / session</small></strong></div>
       <div class="rate-row"><span>Couples counseling</span><strong>$<?= $rate['couples'] ?><small> / session</small></strong></div>
-      <a class="page-text-link" href="<?= e($rate['path']) ?>">Meet <?= e($rate['name']) ?> ↗</a>
-<?php if ($rate['individual'] === 70): ?>
-      <small class="rate-note">Intern sessions are self-pay only and are not billable to insurance.</small>
+      <a class="page-text-link" href="<?= e($rate['path']) ?>">View Provider Profiles ↗</a>
+<?php if (!empty($rate['note'])): ?>
+      <small class="rate-note"><?= e($rate['note']) ?></small>
 <?php endif; ?>
     </article>
 <?php endforeach; ?>
   </div>
 </section>
+<?php partial('faq-block', ['id' => 'pricing-faq', 'eyebrow' => 'QUESTIONS ABOUT FEES AND INSURANCE', 'items' => [
+    ['Do you accept insurance?', 'Yes. Insurance participation varies by counselor. Accepted plans are listed above, and we recommend confirming your benefits with your insurance company before scheduling.'],
+    ['Why do fees vary between counselors?', 'Private pay rates vary by clinician qualifications and experience, from fully licensed counselors to LPC Associates and graduate counseling interns.'],
+    ['Can I use insurance with a graduate counseling intern?', 'No. Graduate counseling intern sessions are private pay only and cannot be billed to insurance through LifeWise.'],
+    ['What is a Good Faith Estimate?', 'If you’re uninsured or choosing to pay privately, you have the right to receive a Good Faith Estimate of your expected counseling costs before scheduling.'],
+]]); ?>
 <?php partial('closing'); ?>

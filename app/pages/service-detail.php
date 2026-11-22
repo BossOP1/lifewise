@@ -1,5 +1,5 @@
 <?php
-/** @var array $page @var array $serviceItem @var array $services @var array $serviceHeadlines */
+/** @var array $page @var array $serviceItem @var array $services @var array $serviceHeadlines @var array $serviceCopy @var array $media */
 
 /** Split a <br>-separated paragraph into trimmed lines. */
 $linesFrom = function (DOMElement $node): array {
@@ -64,67 +64,92 @@ $closing = end($sections) ?: ['title' => '', 'nodes' => []];
 $after = $helpIndex === null ? [] : array_slice($sections, $helpIndex + 1, -1);
 $closingNodes = array_filter($closing['nodes'], fn ($n) => tag($n) === 'p' && !preg_match('/^schedule a 15/i', $n->textContent));
 
-[$opening, $accent] = $serviceHeadlines[$serviceItem['path']];
-$related = array_slice(array_values(array_filter($services, fn ($s) => $s['path'] !== $serviceItem['path'])), 0, 3);
+$copy = $serviceCopy[$serviceItem['path']] ?? [];
+[$opening, $accent] = $copy['headline'] ?? $serviceHeadlines[$serviceItem['path']];
+$heroImage = isset($copy['heroImage']) ? $media[$copy['heroImage']] : $serviceItem['hero'];
 $detailImage = $serviceItem['detailImage'] ?? ['src' => $serviceItem['image'], 'alt' => $serviceItem['imageAlt']];
 
-$botanicalRule = fn (bool $dark = false) => '<div class="service-rule' . ($dark ? ' service-rule--dark' : '') . '" aria-hidden="true"><span></span><svg viewBox="0 0 72 36" fill="none"><path d="M36 28C26 27 16 20 9 10M36 28C46 27 56 20 63 10" /><path d="M16 18C9 18 7 13 8 8C14 9 17 12 16 18ZM23 23C17 26 12 24 10 20C15 17 20 19 23 23ZM24 23C21 18 23 13 27 11C30 16 29 20 24 23ZM56 18C63 18 65 13 64 8C58 9 55 12 56 18ZM49 23C55 26 60 24 62 20C57 17 52 19 49 23ZM48 23C51 18 49 13 45 11C42 16 43 20 48 23Z" /><path d="M36 17L39 21L36 25L33 21Z" /></svg><span></span></div>';
-$action = fn (string $label = 'Start a conversation', bool $light = false) => '<a class="service-action' . ($light ? ' service-action--light' : '') . '" href="/consultation/">' . e($label) . '<span aria-hidden="true">↗</span></a>';
+// Normalise the parsed page and the client overrides into one shape.
+$paras = fn (array $list) => '<div class="service-copy">' . implode('', array_map(fn ($t) => '<p>' . e($t) . '</p>', $list)) . '</div>';
+$introTitle = $copy['introTitle'] ?? $first['title'];
+$introHtml = isset($copy['intro']) ? $paras($copy['intro']) : $richBlocks($intro);
+$symptomGroups = $copy['symptomGroups'] ?? [$serviceItem['title'] => $symptoms];
+$stories = isset($copy['understanding'])
+    ? array_map(fn ($u) => ['id' => $u['id'] ?? '', 'eyebrow' => $u['eyebrow'] ?? '', 'title' => $u['title'], 'html' => $paras($u['paras'])
+        . (isset($u['link']) ? '<a class="service-story-link" href="' . e($u['link'][0]) . '">' . e($u['link'][1]) . ' <span aria-hidden="true">↗</span></a>' : '')], $copy['understanding'])
+    : array_map(fn ($sec) => ['id' => $sec['id'], 'title' => $sec['title'], 'html' => $richBlocks($sec['nodes'])], $before);
+$cards = isset($copy['cards']) ? array_map(fn ($c) => ['title' => $c[0], 'text' => $c[1]], $copy['cards']) : $cards;
+[$counselingOpening, $counselingAccent] = $copy['counselingTitle'] ?? ['Small shifts.', 'More room to live.'];
+$counselingText = $copy['counselingText'] ?? 'We’ll work together to understand your patterns and build support around what matters to you.';
+$endingTitle = $copy['endingTitle'] ?? $closing['title'];
+$endingHtml = isset($copy['endingText']) ? $paras([$copy['endingText']]) : $richBlocks($closingNodes);
+$related = $copy['related'] ?? array_map(fn ($s) => [$s['path'], $s['title']], array_slice(array_values(array_filter($services, fn ($s) => $s['path'] !== $serviceItem['path'])), 0, 3));
+$faqs = $copy['faqs'] ?? array_merge($serviceFaqs[$serviceItem['path']] ?? [], $serviceFaqShared);
+
+$botanicalRule = fn (bool $dark = false) => '<div class="service-rule service-rule--line' . ($dark ? ' service-rule--dark' : '') . '" aria-hidden="true"><span></span><span></span></div>';
+$action = fn (string $label = CONSULT_LABEL, bool $light = false) => '<a class="service-action' . ($light ? ' service-action--light' : '') . '" href="/consultation/">' . e($label) . '<span aria-hidden="true">↗</span></a>';
 ?>
 <div class="service-detail">
   <section class="service-hero">
-    <figure class="service-hero-photo"><img src="<?= e($serviceItem['hero']['src']) ?>" alt="<?= e($serviceItem['hero']['alt']) ?>" style="object-position: <?= e($serviceItem['hero']['position'] ?? 'center 35%') ?>" /><figcaption><?= e($serviceItem['label']) ?></figcaption></figure>
+    <figure class="service-hero-photo"><img src="<?= e($heroImage['src']) ?>" alt="<?= e($heroImage['alt']) ?>" style="object-position: <?= e($heroImage['position'] ?? 'center 35%') ?>" /></figure>
     <div class="service-hero-shade" aria-hidden="true"></div>
     <div class="service-hero-inner">
-      <div class="service-breadcrumb"><a href="/">Home</a><span>/</span><a href="/services/">Our services</a><span>/</span><span><?= e($serviceItem['title']) ?></span></div>
+      <div class="service-breadcrumb"><a href="/">Home</a><span>/</span><a href="/services/">Our Services</a><span>/</span><span><?= e($serviceItem['title']) ?></span></div>
       <p class="eyebrow"><?= e($serviceItem['title']) ?></p>
       <h1><?= e($opening) ?><br /><em><?= e($accent) ?></em></h1>
-      <p class="service-hero-description"><?= e($serviceItem['desc']) ?></p>
-      <div class="service-hero-actions"><?= $action(light: true) ?><a href="/our-approach/" class="service-discover">Learn about our approach <span aria-hidden="true">↗</span></a></div>
-      <div class="service-hero-note"><span aria-hidden="true">✦</span> Thoughtful care. At a pace that works for you.</div>
+      <p class="service-hero-description"><?= e($copy['desc'] ?? $serviceItem['desc']) ?></p>
+      <div class="service-hero-actions"><?= $action(light: true) ?></div>
+<?php if (!empty($copy['note'])): ?>
+      <div class="service-hero-note"><?= e($copy['note']) ?></div>
+<?php endif; ?>
     </div>
   </section>
 
-  <div class="service-care-strip"><span><i aria-hidden="true"></i> Online throughout Texas</span><span>In-person care in select locations</span><a href="/consultation/">Complimentary 15-minute consultation <b aria-hidden="true">↗</b></a></div>
-
   <section class="service-introduction service-section" id="your-experience">
-    <?= $botanicalRule() ?>
-    <div class="service-intro-heading"><p class="eyebrow">01 / A PLACE TO BE UNDERSTOOD</p><h2><?= e($first['title']) ?></h2><span class="service-small-rule" aria-hidden="true"></span></div>
-    <?= $richBlocks($intro) ?>
+    <div class="service-intro-heading"><p class="eyebrow"><?= e($copy['introEyebrow'] ?? 'A PLACE TO BE UNDERSTOOD') ?></p><h2><?= e($introTitle) ?></h2><span class="service-small-rule" aria-hidden="true"></span></div>
+    <?= $introHtml ?>
   </section>
 
+<?php if (isset($copy['symptomGroups'])): ?>
+  <section class="service-experience service-experience--pair<?= count($symptomGroups) === 1 ? ' service-experience--single' : '' ?> service-section">
+<?php foreach ($symptomGroups as $groupTitle => $groupItems): ?>
+    <div class="service-topics-panel"><h3><?= e($groupTitle) ?></h3><ul class="service-topics"><?php foreach ($groupItems as $item): ?><li><?= e($item) ?></li><?php endforeach; ?></ul><?php if (!empty($copy['symptomNote'])): ?><p class="service-topics-note"><?= e($copy['symptomNote']) ?></p><?php endif; ?></div>
+<?php endforeach; ?>
+  </section>
+<?php else: ?>
   <section class="service-experience service-section">
     <div class="service-experience-heading"><p class="eyebrow">YOU MAY RECOGNIZE SOME OF THIS</p><h2>Whatever you’re carrying,<br /><em>there’s room for it here.</em></h2><?= $notes ? $richBlocks($notes) : '' ?></div>
     <div class="service-topics-panel"><div class="service-topics-label"><span aria-hidden="true">✦</span><span><?= e($serviceItem['title']) ?></span></div><ul class="service-topics"><?php foreach ($symptoms as $item): ?><li><?= e($item) ?></li><?php endforeach; ?></ul><p>You don’t need to have the perfect words before reaching out.</p></div>
   </section>
+<?php endif; ?>
 
   <section class="service-understanding service-section">
     <div class="service-understanding-photo"><img src="<?= e($detailImage['src']) ?>" alt="<?= e($detailImage['alt']) ?>" style="object-position: center 35%" loading="lazy" /><span class="service-photo-seal" aria-hidden="true">ROOM TO<br /><em>be you.</em></span></div>
-    <div class="service-story-stack"><p class="eyebrow">02 / UNDERSTANDING YOUR EXPERIENCE</p><?php foreach ($before as $section): ?><article class="service-story" id="<?= e($section['id']) ?>"><h2><?= e($section['title']) ?></h2><?= $richBlocks($section['nodes']) ?></article><?php endforeach; ?></div>
+    <div class="service-story-stack"><p class="eyebrow">UNDERSTANDING YOUR EXPERIENCE</p><?php foreach ($stories as $story): ?><article class="service-story"<?= $story['id'] !== '' ? ' id="' . e($story['id']) . '"' : '' ?>><?php if (!empty($story['eyebrow'])): ?><p class="eyebrow service-story-eyebrow"><?= e($story['eyebrow']) ?></p><?php endif; ?><h2><?= e($story['title']) ?></h2><?= $story['html'] ?></article><?php endforeach; ?></div>
   </section>
 
+<?php if ($cards): ?>
   <section class="service-counseling service-section" id="how-counseling-can-help">
-    <?= $botanicalRule(true) ?>
-    <div class="service-counseling-heading"><p class="eyebrow">03 / HOW COUNSELING CAN HELP</p><h2>Small shifts.<br /><em>More room to live.</em></h2><p>We’ll work together to understand your patterns and build support around what matters to you.</p></div>
+    <div class="service-counseling-heading"><p class="eyebrow">HOW COUNSELING CAN HELP</p><h2><?= e($counselingOpening) ?><br /><em><?= e($counselingAccent) ?></em></h2><p><?= e($counselingText) ?></p></div>
     <div class="service-methods"><?php foreach ($cards as $i => $card): ?><article><div class="service-method-top"><span><?= num($i + 1) ?></span><span aria-hidden="true">✦</span></div><h3><?= e($card['title']) ?></h3><p><?= e($card['text']) ?></p></article><?php endforeach; ?></div>
-    <a class="service-counseling-link" href="/careteam/">Find the person behind your care <span aria-hidden="true">↗</span></a>
+    <a class="service-counseling-link" href="/careteam/">Get to Know Us <span aria-hidden="true">↗</span></a>
   </section>
+<?php endif; ?>
 
-<?php if ($after): ?>
+<?php if ($after && !isset($copy['understanding'])): ?>
   <section class="service-more service-section"><div class="service-more-heading"><p class="eyebrow">CARE THAT SEES THE WHOLE PERSON</p><h2>There’s more to you<br /><em>than what brings you here.</em></h2></div><div class="service-more-grid"><?php foreach ($after as $section): ?><article id="<?= e($section['id']) ?>"><span class="service-more-mark" aria-hidden="true">✧</span><h3><?= e($section['title']) ?></h3><?= $richBlocks($section['nodes']) ?></article><?php endforeach; ?></div></section>
 <?php endif; ?>
 
-<?php $faqs = array_merge($serviceFaqs[$serviceItem['path']] ?? [], $serviceFaqShared); ?>
   <section class="faq service-faq" id="faq" aria-labelledby="service-faq-title">
     <?= $botanicalRule() ?>
     <div class="faq-heading">
-      <p class="eyebrow">QUESTIONS ABOUT <?= e(mb_strtoupper($serviceItem['title'])) ?></p>
-      <h2 id="service-faq-title">Good questions. <em>Clear answers.</em></h2>
-      <a class="under-link" href="/frequently-asked-questions/">More frequently asked questions <span aria-hidden="true">↗</span></a>
+      <p class="eyebrow"><?= e($copy['faqEyebrow'] ?? 'QUESTIONS ABOUT ' . mb_strtoupper($serviceItem['title'])) ?></p>
+      <h2 id="service-faq-title">Common Questions. <em>Clear Answers.</em></h2>
+      <a class="under-link" href="/frequently-asked-questions/">More Frequently Asked Questions <span aria-hidden="true">↗</span></a>
     </div>
     <div class="faq-list">
-<?php foreach ($faqs as $i => [$q, $a]): ?>
-      <details<?= $i === 0 ? ' open' : '' ?>><summary><?= e($q) ?></summary><p><?= e($a) ?></p></details>
+<?php foreach ($faqs as [$q, $a]): ?>
+      <details open><summary><?= e($q) ?></summary><p><?= e($a) ?></p></details>
 <?php endforeach; ?>
     </div>
     <script type="application/ld+json"><?= json_encode(['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(fn ($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], $faqs)], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
@@ -132,8 +157,8 @@ $action = fn (string $label = 'Start a conversation', bool $light = false) => '<
 
   <section class="service-ending service-section">
     <?= $botanicalRule() ?>
-    <p class="eyebrow">WHENEVER YOU’RE READY</p><h2><?= e($closing['title']) ?></h2><?= $richBlocks($closingNodes) ?><?= $action('Book a free 15-minute consultation') ?><p class="service-ending-note">A small first conversation. No pressure to have everything figured out.</p>
+    <p class="eyebrow">GETTING STARTED</p><h2><?= e($endingTitle) ?></h2><?= $endingHtml ?><?= $action() ?><p class="service-ending-note">A small first conversation. No pressure to have everything figured out.</p>
   </section>
 
-  <section class="service-related service-section"><div><p class="eyebrow">OTHER WAYS WE CAN HELP</p><h2>Explore more <em>support.</em></h2></div><div class="service-related-links"><?php foreach ($related as $item): ?><a href="<?= e($item['path']) ?>"><span><?= e($item['title']) ?></span><b aria-hidden="true">↗</b></a><?php endforeach; ?><a href="/services/" class="service-related-all">All LifeWise services <b aria-hidden="true">↗</b></a></div></section>
+  <section class="service-related service-section"><div><p class="eyebrow">OTHER WAYS WE CAN HELP</p><h2>Explore Related <em>Services</em></h2></div><div class="service-related-links"><?php foreach ($related as [$relatedPath, $relatedLabel]): ?><a href="<?= e($relatedPath) ?>"><span><?= e($relatedLabel) ?></span><b aria-hidden="true">↗</b></a><?php endforeach; ?><a href="/services/" class="service-related-all"><span>View All Services</span><b aria-hidden="true">↗</b></a></div></section>
 </div>

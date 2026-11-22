@@ -170,3 +170,12 @@
 
 /* Service page FAQ reuses the homepage FAQ styles, aligned to the service page gutter. */
 .service-faq { padding-inline: var(--service-gutter); }
+
+/* Client feedback round: plain rules, matching related-link size, paired symptom panels. */
+.service-rule--line { gap: 0; }
+.service-rule--line > span { background: var(--accent-border); }
+.service-rule--line > span:last-child { transform: none; }
+.service-related-links .service-related-all { font-size: 16px; color: var(--deep); margin-top: 0; border-bottom: 1px solid var(--line); }
+.service-experience--pair { grid-template-columns: 1fr 1fr; gap: 28px; align-items: stretch; }
+.service-topics-panel h3 { margin: 0 0 18px; font-size: 22px; color: var(--deep); }
+@media (max-width: 900px) { .service-experience--pair { grid-template-columns: 1fr; } }

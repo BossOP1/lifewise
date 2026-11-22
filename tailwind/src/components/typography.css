@@ -1,0 +1,23 @@
+/*
+ * Minimal heading typeface (client feedback: the decorative serif felt
+ * overstimulating). Every heading token now points at Outfit, a clean,
+ * slightly rounded sans. Accent words keep their teal colour but drop the
+ * italic, and the tight serif tracking is relaxed for the sans.
+ * Loaded last in the components layer, so utilities can still adjust it.
+ * The italic reset for accent words lives unlayered in input.css.
+ */
+:root {
+  --serif: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+  --royal: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+  --font-serif: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+  --font-royal: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, .font-royal, .font-serif {
+  font-family: var(--font-royal);
+  letter-spacing: -0.015em;
+}
+
+h1, h2 { font-weight: 500; }
+h3, h4 { font-weight: 500; }
+

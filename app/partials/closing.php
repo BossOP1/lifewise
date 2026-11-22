@@ -1,16 +1,18 @@
 <?php
 /**
  * Closing call to action, shown above the footer on most pages.
- * Vars: professional (bool), or eyebrow / title / accent / text / href / label overrides.
+ * Vars: professional (bool), or eyebrow / title / accent / text / href / label overrides,
+ * and secondary ([href, label]) for an extra text link under the buttons.
  * `accent` is the italic teal end of the headline.
  */
 $professional ??= false;
-$eyebrow ??= $professional ? 'Grow with LifeWise' : 'Whenever you’re ready';
+$eyebrow ??= $professional ? 'Grow with LifeWise' : 'Your Next Step';
 $title ??= $professional ? 'Let’s build something' : 'A conversation is';
 $accent ??= $professional ? 'meaningful.' : 'a place to begin.';
 $text ??= $professional ? 'Reach out about supervision, counselor development, or professional collaboration.' : 'You don’t need the perfect words. We’ll help you find your next step.';
 $href ??= $professional ? PROFESSIONAL_MAIL : CONSULTATION;
-$label ??= $professional ? 'Contact LifeWise' : 'Book a free 15-minute consultation';
+$label ??= $professional ? 'Contact LifeWise' : 'Book a Complimentary 15-Minute Consultation';
+$secondary ??= null;
 ?>
 <section class="lw-cta" aria-labelledby="cta-title">
   <div class="mx-auto max-w-[1280px] px-5 py-14 sm:px-10 lg:py-16 xl:px-16">
@@ -30,16 +32,19 @@ $label ??= $professional ? 'Contact LifeWise' : 'Book a free 15-minute consultat
 <?php if ($professional): ?>
           <?= e($label) ?>
 <?php else: ?>
-          <span class="sm:hidden">Book a free consultation</span><span class="hidden sm:inline"><?= e($label) ?></span>
+          <span class="sm:hidden">Book a Consultation</span><span class="hidden sm:inline"><?= e($label) ?></span>
 <?php endif; ?>
           <span class="grid size-10 place-items-center rounded-full bg-lw-aqua text-lw-navy transition group-hover:translate-x-0.5" aria-hidden="true">↗</span>
         </a>
-        <a class="inline-flex items-center justify-center gap-2.5 rounded-full border border-lw-navy/20 px-5 py-3 text-[15px] font-semibold text-lw-navy no-underline transition hover:border-lw-teal hover:text-lw-teal" href="tel:+18176028520">
-          <svg class="size-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
-          Call 817.602.8520
+        <a class="inline-flex items-center justify-center gap-2.5 rounded-full border border-lw-navy/20 px-5 py-3 text-[15px] font-semibold text-lw-navy no-underline transition hover:border-lw-teal hover:text-lw-teal" href="<?= TEXT_HREF ?>">
+          <svg class="size-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/></svg>
+          Text <?= PHONE_DISPLAY ?>
         </a>
 <?php if (!$professional): ?>
         <p class="m-0 text-center text-[14px] text-lw-slate/80 sm:text-left lg:text-center">Complimentary &bull; 15 minutes</p>
+<?php endif; ?>
+<?php if ($secondary): ?>
+        <a class="under-link self-center" href="<?= e($secondary[0]) ?>"><?= e($secondary[1]) ?> <span aria-hidden="true">↗</span></a>
 <?php endif; ?>
       </div>
     </div>

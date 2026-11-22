@@ -58,4 +58,11 @@
 @import "./components/service-hero-light.css" layer(components);
 @import "./components/header-overlay.css" layer(components);
 @import "./components/type-scale.css" layer(components);
+
+@import "./components/typography.css" layer(components);
+@import "./components/client-updates.css" layer(components);
 @import "./components/get-started.css" layer(components);
+@import "./components/feedback-updates.css" layer(components);
+
+/* Accent words in headings stay upright with the sans heading face (beats the italic utility). */
+h1 em, h2 em, h3 em, h4 em, .font-royal em, blockquote { font-style: normal; }

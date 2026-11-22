@@ -1,11 +1,12 @@
 <?php
 /** @var array $articles */
-$categories = array_values(array_unique(array_merge(...array_map(fn ($a) => $a['categories'], $articles))));
-array_unshift($categories, 'All reflections');
+// Topic filters mirror the four core service areas (client feedback).
+$categories = ['Anxiety and Depression', 'Neurodivergence and LGBTQIA+', 'Trauma and PTSD', 'Couples and Relationships'];
+array_unshift($categories, 'All Insights');
 $pageSize = 9;
 partial('hero', [
-    'eyebrow' => 'LIFEWISE REFLECTIONS', 'title' => 'A moment to pause.', 'accent' => 'A little perspective.',
-    'description' => 'Thoughts on being human, from the people behind your care. Explore relationships, identity, emotional wellbeing, and the work of finding your way.',
+    'eyebrow' => 'LIFEWISE INSIGHTS', 'title' => 'Insights on Being Human', 'tagline' => 'A deeper understanding. A different perspective.',
+    'description' => 'Explore insights into relationships, identity, emotional wellbeing, and human behavior through the clinical knowledge and perspectives of the LifeWise Care Team.',
     'compact' => true,
 ]);
 ?>
@@ -16,15 +17,15 @@ partial('hero', [
       <button type="button"<?= $i === 0 ? ' class="active"' : '' ?> aria-pressed="<?= $i === 0 ? 'true' : 'false' ?>" data-category="<?= e($category) ?>"><?= e($category) ?></button>
 <?php endforeach; ?>
     </div>
-    <label class="journal-search"><span class="sr-only">Search reflections</span><input type="search" placeholder="Find a reflection…" data-journal-search /><span aria-hidden="true">⌕</span></label>
+    <label class="journal-search"><span class="sr-only">Search insights</span><input type="search" placeholder="Find an insight…" data-journal-search /><span aria-hidden="true">⌕</span></label>
   </div>
-  <p class="journal-results" role="status" data-journal-results><?= count($articles) ?> reflections to explore</p>
+  <p class="journal-results" role="status" data-journal-results><?= count($articles) ?> insights to explore</p>
   <div class="journal-grid" data-journal-grid>
 <?php foreach ($articles as $i => $article): ?>
     <?php partial('article-card', ['article' => $article]); ?>
 <?php endforeach; ?>
   </div>
-  <div class="journal-empty hidden" data-journal-empty><h2>No reflections found.</h2><p>Try a different word, or explore the full collection.</p><button type="button" class="page-button" data-journal-reset>Show all reflections</button></div>
-  <div class="journal-more" data-journal-more><button type="button" class="page-button page-button--outline">Load more reflections <span>↓</span></button></div>
+  <div class="journal-empty hidden" data-journal-empty><h2>No insights found.</h2><p>Try a different word, or explore the full collection.</p><button type="button" class="page-button" data-journal-reset>Show All Insights</button></div>
+  <div class="journal-more" data-journal-more><button type="button" class="page-button page-button--outline">Load More Insights <span>↓</span></button></div>
 </section>
 <?php partial('closing'); ?>

@@ -134,7 +134,7 @@ $faqSchema = [
 
     <header class="gs-header">
       <div class="gs-wrap gs-header-inner">
-        <a class="gs-logo" href="/"><img src="<?= $img ?>lifewise-logo.png" alt="LifeWise Counseling and Wellness, PLLC" width="228" height="76" /></a>
+        <a class="gs-logo" href="/"><img src="/images/lifewise-logo.png" alt="LifeWise Counseling and Wellness, PLLC" width="1200" height="178" /></a>
         <div class="gs-header-actions">
           <a class="gs-header-text" href="<?= $smsHref ?>"><?= $icon('chat') ?><span>Questions? Text (817) 602-8520</span></a>
           <a class="gs-btn gs-btn--sm" href="<?= $bookHref ?>">BOOK A FREE CONSULTATION</a>
@@ -264,7 +264,7 @@ $faqSchema = [
     <footer class="gs-footer">
       <div class="gs-wrap gs-footer-grid">
         <div class="gs-footer-about">
-          <img src="<?= $img ?>lifewise-logo.png" alt="LifeWise Counseling and Wellness, PLLC" width="228" height="76" loading="lazy" />
+          <img src="/images/lifewise-logo-light.png" alt="LifeWise Counseling and Wellness, PLLC" width="1200" height="178" loading="lazy" />
           <h3>About LifeWise Counseling and Wellness, PLLC</h3>
           <p>LifeWise Counseling and Wellness, PLLC is a Texas-based group practice offering therapy for adults, couples, and teens across the state. Our sessions are mostly virtual, with limited in-person sessions available in the North Fort Worth and Montgomery area. We start with real assessments, so you leave knowing what’s going on and how to address it in real time. We work with trauma, first responders, veterans, and LGBTQIA+ clients who are tired of explaining themselves before they get to the real work.</p>
         </div>

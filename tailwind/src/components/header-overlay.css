@@ -10,12 +10,12 @@
   transition: background-color .35s ease, border-color .35s ease, box-shadow .35s ease;
 }
 
-.site-header.site-header--overlay:not(.is-scrolled):not(:has(.nav-links.open)) {
+.site-header.site-header--overlay:not(.is-scrolled):not(:has(.nav-links.open)):not(:has(.nav-service-group.expanded)) {
   background: transparent;
   box-shadow: none;
   backdrop-filter: none;
 }
-.site-header--overlay:not(.is-scrolled):not(:has(.nav-links.open)) .header-inner {
+.site-header--overlay:not(.is-scrolled):not(:has(.nav-links.open)):not(:has(.nav-service-group.expanded)) .header-inner {
   background: transparent;
   border-color: transparent;
   box-shadow: none;
@@ -31,9 +31,10 @@
   }
   .site-header--overlay:not(.is-scrolled) .nav-links {
     padding: 10px 26px;
-    background: rgba(255, 255, 255, 0.62);
+    /* No backdrop-filter here: it would make this pill the containing block of the
+       services dropdown, squeezing the panel to the pill's width. */
+    background: rgba(255, 255, 255, 0.8);
     box-shadow: 0 10px 30px -18px rgba(0, 30, 75, 0.45);
-    backdrop-filter: blur(12px);
   }
 }
 

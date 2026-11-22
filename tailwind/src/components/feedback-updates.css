@@ -1,0 +1,102 @@
+/*
+ * Client feedback round (Ruttl, November 2026): footer socials and review link,
+ * team cards without a profile page, rewritten service pages, Services overview,
+ * supervision layout, Career Development headings, Insights tagline.
+ */
+
+/* Homepage insurance list: asterisks in navy instead of the clashing green. */
+.coverage-card li::before { color: #001e4b; }
+
+/* Footer: plain sans for the phone number and email, socials, Google review link. */
+.lw-footer-tile-value {
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.lw-footer-socials { display: flex; gap: 10px; margin: 22px 0 0; padding: 0; list-style: none; }
+.lw-footer-socials a {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .18); color: #ffffff; transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+.lw-footer-socials a:hover { background: rgba(174, 213, 217, .14); border-color: #aed5d9; color: #aed5d9; }
+.lw-footer-socials svg { width: 18px; height: 18px; }
+.lw-footer-review {
+  display: flex; align-items: flex-start; gap: 12px; max-width: 320px; margin-top: 18px;
+  color: rgba(255, 255, 255, .68); font-size: 14px; line-height: 1.6; text-decoration: none;
+}
+.lw-footer-review strong { display: block; color: #ffffff; font-weight: 600; }
+.lw-footer-review em { display: inline-block; margin-top: 4px; color: #aed5d9; font-style: normal; font-weight: 600; }
+.lw-footer-review:hover em { text-decoration: underline; text-underline-offset: 4px; }
+.lw-footer-review-g {
+  flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 999px;
+  background: #ffffff; color: #ea4335; font: 700 17px/1 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Team cards for people without a profile page yet. */
+.provider-card--static { cursor: default; }
+.provider-card--static:hover { transform: none; box-shadow: none; }
+
+/* Interior hero tagline (Insights). */
+.page-hero-tagline { margin: 14px 0 0; color: var(--teal); font: 400 clamp(20px, 2.2vw, 26px)/1.35 var(--royal); }
+
+/* Service pages: single symptom list, note under it, story eyebrows and links. */
+.service-experience--single { grid-template-columns: minmax(0, 860px); justify-content: center; }
+.service-topics-note { margin: 22px 0 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+.service-story-eyebrow { margin: 0 0 12px; }
+.service-story-link {
+  display: inline-flex; gap: 10px; margin-top: 6px; padding-bottom: 6px; border-bottom: 1px solid #2c9aa0;
+  color: var(--deep); font-size: 15px; font-weight: 700; text-decoration: none;
+}
+
+/* Services overview. */
+.services-hero-note { flex-basis: 100%; margin: 16px 0 0; color: var(--muted); font-size: 15px; }
+.services-format-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.services-format-card {
+  padding: 34px 30px; border: 1px solid var(--accent-border); border-radius: 4px 24px 4px 4px; background: #ffffff;
+}
+.services-format-card span { color: var(--teal); font-size: 13px; font-weight: 700; letter-spacing: .14em; }
+.services-format-card h3 { margin: 14px 0 12px; color: var(--deep); font: 500 26px/1.15 var(--royal); }
+.services-format-card p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.75; }
+@media (max-width: 900px) { .services-format-grid { grid-template-columns: 1fr; } }
+
+/* LPC Supervision: centered single column, like the client's current page. */
+.supervision-page { max-width: 880px; margin: 0 auto; padding: 24px 24px 110px; text-align: center; }
+.supervision-card {
+  padding: 48px clamp(24px, 6vw, 64px); border: 1px solid var(--accent-border); border-radius: 4px 28px 4px 4px;
+  background: linear-gradient(160deg, #ffffff, #eaf5f6);
+}
+.supervision-kicker { margin: 0; color: var(--teal); font: 400 clamp(22px, 2.6vw, 30px)/1.3 var(--royal); }
+.supervision-card h2 { margin: 10px 0 0; color: var(--deep); font: 500 clamp(38px, 5vw, 60px)/1.08 var(--royal); letter-spacing: -.03em; }
+.supervision-lead { max-width: 640px; margin: 22px auto 30px; color: var(--muted); font-size: 18px; line-height: 1.75; }
+.supervision-audience { margin-top: 72px; }
+.supervision-audience > h2 { margin: 0 0 28px; color: var(--deep); font: 500 clamp(32px, 4vw, 44px)/1.1 var(--royal); }
+.supervision-audience-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: left; }
+.supervision-audience-grid article { padding: 30px; border-top: 3px solid #aed5d9; background: #eaf5f6; border-radius: 4px; }
+.supervision-audience-grid h3 { margin: 0 0 10px; color: var(--deep); font: 600 22px/1.2 var(--royal); }
+.supervision-audience-grid p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.7; }
+@media (max-width: 700px) { .supervision-audience-grid { grid-template-columns: 1fr; } }
+
+/* Prose pages: minimal heading face, bold subheadings (Career Development, Privacy Policy). */
+.page-prose h2, .page-prose h3, .page-prose h4 { font-family: 'Outfit', 'Segoe UI', system-ui, sans-serif; }
+.page-editorial-layout .page-prose h3 { font-size: 22px; font-weight: 600; margin: 30px 0 10px; letter-spacing: -.01em; }
+.page-prose .eyebrow { margin: 40px 0 0; }
+.page-prose > .eyebrow:first-child { margin-top: 0; }
+.page-prose .eyebrow + h2 { margin-top: 8px; }
+
+/* Service heroes now carry the client's longer headlines: keep them inside the copy column. */
+.service-hero h1 { max-width: 640px; font-size: clamp(44px, 4.7vw, 68px); line-height: 1.06; }
+@media (max-width: 760px) { .service-hero h1 { font-size: clamp(38px, 9vw, 52px); } }
+
+/* Team page: a lone card in the last row sits centered. */
+@media (min-width: 761px) {
+  .provider-grid > .provider-card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 18px); }
+}
+
+/* New wordmark logo (no doorway arch, client-supplied): wider and shorter than the old one. */
+.site-header .brand { width: 250px; flex: 0 0 250px; }
+.site-header .brand img { max-height: none; height: auto; }
+@media (max-width: 1100px) { .site-header .brand { width: 220px; flex-basis: 220px; } }
+@media (max-width: 760px) { .site-header .brand { width: 190px; flex-basis: 190px; } }
+.gs-logo img { width: 210px; }
+@media (min-width: 640px) { .gs-logo img { width: 250px; } }
+.gs-footer-about img { width: 240px; filter: none; opacity: 1; }

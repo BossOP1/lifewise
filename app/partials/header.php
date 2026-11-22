@@ -1,11 +1,11 @@
 <?php
 /** @var string $path */
-/** @var array $services */
+/** @var array $services @var array $navServices @var array $providers */
 $isService = $path === '/services/' || find_by($services, 'path', $path) !== null;
 ?>
     <header class="site-header<?= $path === '/' ? ' site-header--overlay' : '' ?>" data-site-header>
       <div class="header-inner">
-        <a class="brand" href="/" aria-label="LifeWise home"><img src="/images/lifewise-logo.png" alt="LifeWise Counseling and Wellness" /></a>
+        <a class="brand" href="/" aria-label="LifeWise home"><img src="/images/lifewise-logo.png" alt="LifeWise Counseling and Wellness" width="1200" height="178" /></a>
         <nav id="main-navigation" aria-label="Main navigation" class="nav-links">
           <div class="nav-service-group<?= $isService ? ' is-current' : '' ?>" data-service-group>
             <div class="nav-service-trigger">
@@ -14,32 +14,29 @@ $isService = $path === '/services/' || find_by($services, 'path', $path) !== nul
             </div>
             <div class="nav-service-menu" id="service-navigation" hidden>
               <div class="nav-menu-intro">
-                <p class="eyebrow">CARE THAT MEETS YOU WHERE YOU ARE</p>
-                <h2>A little support.<br /><em>A way forward.</em></h2>
-                <p>Explore what feels right for you. We can help you find a place to begin.</p>
-                <a href="/consultation/">Start a conversation <span aria-hidden="true">↗</span></a>
+                <p class="eyebrow">EXPLORE OUR SERVICES</p>
+                <h2>The right support starts with <em>understanding your needs.</em></h2>
+                <p>Explore our services and discover approaches tailored to you.</p>
+                <a href="/consultation/">Begin Here <span aria-hidden="true">↗</span></a>
               </div>
               <div class="nav-service-options">
-<?php foreach ($services as $i => $item): ?>
-                <a href="<?= e($item['path']) ?>"<?= current_attr($path === $item['path']) ?>><small><?= num($i + 1) ?></small><span><?= e($item['title']) ?></span><b aria-hidden="true">↗</b></a>
+<?php foreach ($navServices as $i => [$itemPath, $itemLabel]): ?>
+                <a href="<?= e($itemPath) ?>"<?= current_attr($path === $itemPath && $i !== 3) ?>><small><?= num($i + 1) ?></small><span><?= e($itemLabel) ?></span><b aria-hidden="true">↗</b></a>
 <?php endforeach; ?>
-                <a class="nav-all-services" href="/services/"><span>Explore all services</span><b aria-hidden="true">↗</b></a>
+                <a class="nav-all-services" href="/services/"><span>Explore All Services</span><b aria-hidden="true">↗</b></a>
               </div>
             </div>
           </div>
-          <a href="/careteam/"<?= current_attr($path === '/careteam/') ?>>Our team</a>
-          <a href="/our-approach/"<?= current_attr($path === '/our-approach/') ?>>Our approach</a>
-          <a href="/sanctuary/"<?= current_attr($path === '/sanctuary/') ?>>Sanctuary</a>
-          <a href="/reflections/"<?= current_attr($path === '/reflections/' || str_starts_with($path, '/2026/')) ?>>Reflections</a>
-          <a href="/pricing/"<?= current_attr($path === '/pricing/') ?>>Insurance &amp; pricing</a>
+          <a href="/careteam/"<?= current_attr($path === '/careteam/' || find_by($providers, 'path', $path) !== null) ?>>Our Team</a>
+          <a href="/reflections/"<?= current_attr($path === '/reflections/' || str_starts_with($path, '/2026/')) ?>>Insights</a>
+          <a href="/pricing/"<?= current_attr($path === '/pricing/') ?>>Insurance &amp; Pricing</a>
           <div class="nav-mobile-footer">
-            <a href="/sanctuary/">Discover our Sanctuary <span aria-hidden="true">↗</span></a>
-            <a href="/consultation/">Book a free 15-minute consultation <span aria-hidden="true">↗</span></a>
-            <p>In North Fort Worth. Online across Texas.</p>
+            <a href="/consultation/">Book a Complimentary 15-Minute Consultation <span aria-hidden="true">↗</span></a>
+            <p>Virtual counseling throughout Texas. In person in select locations.</p>
           </div>
         </nav>
         <div class="header-actions">
-          <a class="nav-button" href="/consultation/">Let’s talk <span aria-hidden="true">↗</span></a>
+          <a class="nav-button" href="/consultation/">Begin Here <span aria-hidden="true">↗</span></a>
           <button class="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded="false" aria-label="Open navigation" data-menu-toggle><span></span><span></span></button>
         </div>
       </div>

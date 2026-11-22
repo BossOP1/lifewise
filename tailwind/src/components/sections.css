@@ -38,6 +38,10 @@
 .divider-stem { stroke: var(--divider-accent); stroke-width: .9; stroke-linecap: round; }
 .divider-leaf { fill: var(--divider-leaf); fill-opacity: .18; stroke: var(--divider-leaf); stroke-width: .7; stroke-linejoin: round; }
 .divider-seed { fill: var(--divider-accent); }
+/* Plain solid rule (client preferred a line to the leaf ornament). */
+.section-divider--line { gap: 0; height: 1px; }
+.section-divider--line::before, .section-divider--line::after { background: rgba(44, 154, 160, .42); }
+.section-divider--line.section-divider--dark::before, .section-divider--line.section-divider--dark::after { background: rgba(191, 230, 232, .35); }
 .section-divider--dark {
   --divider-surface: #0b7f7a;
   --divider-leaf: #bfe6e8;

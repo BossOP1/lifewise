@@ -15,6 +15,17 @@
   to = "/2026/04/09/featured-in-the-dallas-voyager/"
   status = 301
 
+# The Sanctuary page was retired.
+[[redirects]]
+  from = "/sanctuary/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/sanctuary"
+  to = "/"
+  status = 301
+
 # Category archive URLs show the reflections archive (same as the PHP router).
 [[redirects]]
   from = "/category/*"
@@ -36,3 +47,14 @@
   for = "/*.mp4"
   [headers.values]
     Cache-Control = "public, max-age=2592000"
+
+# Our Approach and Referral Partners pages were retired at the client's request.
+[[redirects]]
+  from = "/our-approach/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/referral-partners/*"
+  to = "/"
+  status = 301
