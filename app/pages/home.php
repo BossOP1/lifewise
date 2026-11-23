@@ -243,11 +243,4 @@ $homeTeam = array_values(array_filter($providers, fn ($p) => !empty($p['home']))
     </div>
     <?php partial('divider'); ?>
   </section>
-
-  <?php partial('closing', [
-      'eyebrow' => 'Your Next Step',
-      'title' => 'Let’s Start',
-      'accent' => 'with a Conversation.',
-      'text' => 'Schedule a complimentary 15 minute consultation to discuss what you’re looking for, explore your counseling options, and determine your next steps.',
-  ]); ?>
 </main>
