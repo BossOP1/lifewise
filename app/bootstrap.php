@@ -14,5 +14,5 @@ $content = load_json('content');
 $media = load_json('media');
 $navigationPages = load_json('navigation-pages');
 
-require APP_ROOT . '/helpers.php';
+require APP_ROOT . '/helpers.php' ;
 require APP_ROOT . '/data.php';
