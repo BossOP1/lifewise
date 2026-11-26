@@ -19,7 +19,7 @@ $footerGroups = [
         ['/services/', 'Services'], ['/careteam/', 'Meet the Team'], ['/reflections/', 'Insights'], ['/frequently-asked-questions/', 'FAQs'],
     ],
     'Clients' => [
-        ['/consultation/', 'Complimentary Consultation'], ['/pricing/', 'Insurance & Pricing'], ['/good-faith-estimate/', 'Good Faith Estimate'],
+        [CONSULTATION, 'Complimentary Consultation'], ['/pricing/', 'Insurance & Pricing'], ['/good-faith-estimate/', 'Good Faith Estimate'],
         ['/client-rights/', 'Client Rights'], ['/client-information-and-website-disclosures/', 'Credentials and Disclosures'],
     ],
     'Professionals' => [

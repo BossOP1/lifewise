@@ -24,7 +24,7 @@ partial('hero', [
     <figure class="profile-practice-logo"><img src="<?= e($person['practiceLogo']) ?>" alt="<?= e($person['practice']) ?> logo" width="1100" height="620" loading="lazy" /></figure>
 <?php endif; ?>
 <?php if (!$nonclinical): ?>
-    <?php partial('editorial-sidebar-note', ['eyebrow' => 'YOUR FIRST STEP', 'text' => 'A complimentary consultation can help you explore the right fit.', 'href' => '/consultation/', 'label' => CONSULT_LABEL]); ?>
+    <?php partial('editorial-sidebar-note', ['eyebrow' => 'YOUR FIRST STEP', 'text' => 'A complimentary consultation can help you explore the right fit.', 'href' => CONSULTATION, 'label' => CONSULT_LABEL]); ?>
 <?php endif; ?>
   </aside>
   <div class="page-prose"><?= $page['html'] ?></div>

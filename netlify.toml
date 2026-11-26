@@ -58,3 +58,14 @@
   from = "/referral-partners/*"
   to = "/"
   status = 301
+
+# Consultation page replaced by /get-started/.
+[[redirects]]
+  from = "/consultation"
+  to = "/get-started/"
+  status = 301
+
+[[redirects]]
+  from = "/consultation/*"
+  to = "/get-started/"
+  status = 301

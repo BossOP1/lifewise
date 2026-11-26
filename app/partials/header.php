@@ -17,7 +17,7 @@ $isService = $path === '/services/' || find_by($services, 'path', $path) !== nul
                 <p class="eyebrow">EXPLORE OUR SERVICES</p>
                 <h2>The right support starts with <em>understanding your needs.</em></h2>
                 <p>Explore our services and discover approaches tailored to you.</p>
-                <a href="/consultation/">Begin Here <span aria-hidden="true">↗</span></a>
+                <a href="<?= CONSULTATION ?>">Begin Here <span aria-hidden="true">↗</span></a>
               </div>
               <div class="nav-service-options">
 <?php foreach ($navServices as $i => [$itemPath, $itemLabel]): ?>
@@ -31,12 +31,12 @@ $isService = $path === '/services/' || find_by($services, 'path', $path) !== nul
           <a href="/reflections/"<?= current_attr($path === '/reflections/' || str_starts_with($path, '/2026/')) ?>>Insights</a>
           <a href="/pricing/"<?= current_attr($path === '/pricing/') ?>>Insurance &amp; Pricing</a>
           <div class="nav-mobile-footer">
-            <a href="/consultation/">Book a Complimentary 15-Minute Consultation <span aria-hidden="true">↗</span></a>
+            <a href="<?= CONSULTATION ?>">Book a Complimentary 15-Minute Consultation <span aria-hidden="true">↗</span></a>
             <p>Virtual counseling throughout Texas. In person in select locations.</p>
           </div>
         </nav>
         <div class="header-actions">
-          <a class="nav-button" href="/consultation/">Begin Here <span aria-hidden="true">↗</span></a>
+          <a class="nav-button" href="<?= CONSULTATION ?>">Begin Here <span aria-hidden="true">↗</span></a>
           <button class="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded="false" aria-label="Open navigation" data-menu-toggle><span></span><span></span></button>
         </div>
       </div>

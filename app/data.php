@@ -4,7 +4,7 @@ declare(strict_types=1);
 /** @var array $content */
 /** @var array $media */
 
-const CONSULTATION = '/consultation/';
+const CONSULTATION = '/get-started/';
 const BOOKING_URL = 'https://calendar.app.google/5n9wDKtq5xVkgTA79';
 const CONTACT_EMAIL = 'connect@lifewisetx.com';
 const PHONE_DISPLAY = '817.602.8520';

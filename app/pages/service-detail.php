@@ -87,7 +87,7 @@ $related = $copy['related'] ?? array_map(fn ($s) => [$s['path'], $s['title']], a
 $faqs = $copy['faqs'] ?? array_merge($serviceFaqs[$serviceItem['path']] ?? [], $serviceFaqShared);
 
 $botanicalRule = fn (bool $dark = false) => '<div class="service-rule service-rule--line' . ($dark ? ' service-rule--dark' : '') . '" aria-hidden="true"><span></span><span></span></div>';
-$action = fn (string $label = CONSULT_LABEL, bool $light = false) => '<a class="service-action' . ($light ? ' service-action--light' : '') . '" href="/consultation/">' . e($label) . '<span aria-hidden="true">↗</span></a>';
+$action = fn (string $label = CONSULT_LABEL, bool $light = false) => '<a class="service-action' . ($light ? ' service-action--light' : '') . '" href="' . CONSULTATION . '">' . e($label) . '<span aria-hidden="true">↗</span></a>';
 ?>
 <div class="service-detail">
   <section class="service-hero">

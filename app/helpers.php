@@ -15,7 +15,7 @@ function partial(string $__partial, array $__vars = []): void
 }
 
 /** Primary page button markup. */
-function button(string $label = 'Start a conversation', string $href = '/consultation/', bool $secondary = false, bool $external = false): string
+function button(string $label = 'Start a conversation', string $href = '/get-started/', bool $secondary = false, bool $external = false): string
 {
     return '<a class="page-button' . ($secondary ? ' page-button--outline' : '') . '" href="' . e($href) . '"'
         . ($external ? ' target="_blank" rel="noopener noreferrer"' : '') . '>' . e($label) . '<span aria-hidden="true">↗</span></a>';

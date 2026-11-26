@@ -27,6 +27,11 @@ if (in_array($path, ['/sanctuary/', '/our-approach/', '/referral-partners/'], tr
     header('Location: /', true, 301);
     exit;
 }
+// Consultation page replaced by /get-started/.
+if ($path === '/consultation/') {
+    header('Location: /get-started/', true, 301);
+    exit;
+}
 if ($path !== '/' && $path !== $requestPath) {
     header('Location: ' . $path . ($query !== '' ? "?$query" : ''), true, 301);
     exit;
@@ -47,7 +52,6 @@ $template = match (true) {
     $path === '/services/' => 'services',
     $path === '/careteam/' => 'team',
     $path === '/pricing/' => 'pricing',
-    $path === '/consultation/' => 'consultation',
     $path === '/frequently-asked-questions/' && $page !== null => 'faq',
     $path === '/supervision/' && $page !== null => 'supervision',
     $path === '/reflections/' || str_starts_with($path, '/category/') => 'reflections',
